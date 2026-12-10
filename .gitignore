@@ -5,3 +5,4 @@ node_modules/
 npm-debug.log*
 .local/
 test-results/
+/roteiro-apresentacao.txt

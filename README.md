@@ -17,7 +17,7 @@ O projeto parte do [Projeto APS Uniesp P3](https://github.com/Davi-Carneiro-Dev/
 | Pesquisa interativa | Escolha da fonte, colunas, filtros, ordenação e limite |
 | Relatório personalizado | Resultado tabular construído a partir das opções do usuário |
 | Exportação | CSV UTF-8 com BOM, separador `;` e valores monetários com vírgula |
-| Apresentação do banco | [Modelo e decisões](docs/banco-de-dados.md) e [roteiro](docs/roteiro-apresentacao.md) |
+| Documentação do banco | [Modelo e decisões](docs/banco-de-dados.md) |
 
 Foi escolhida a alternativa **CRUD + Pesquisas interativas**. A alternativa de modelagem dimensional com dois bancos não faz parte deste escopo.
 
@@ -132,7 +132,7 @@ O teste cria e remove apenas um schema temporário nesse banco, sobe um servidor
 
 ```text
 db/                 Tabelas, views, triggers, migração e dados fictícios
-docs/               Modelo do banco e roteiro da apresentação
+docs/               Modelo do banco e decisões de implementação
 public/             Interface HTML, CSS e JavaScript
 src/                API, conexão, operações transacionais e relatórios
 tests/              Testes unitários e integração com PostgreSQL real
