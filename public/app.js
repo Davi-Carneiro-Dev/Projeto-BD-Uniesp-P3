@@ -442,6 +442,7 @@ function valorRelatorio(valor, tipo, campo) {
 }
 
 enviar('form-relatorio', async () => {
+  avisar('aviso');
   invalidarRelatorio();
   const versao = versaoRelatorio;
   const opcoes = opcoesRelatorio();
