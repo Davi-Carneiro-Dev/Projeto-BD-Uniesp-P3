@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#143c30">
+    <title>Restaurante · Banco de Dados 2</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <main id="login" class="login">
+      <section class="login-card" aria-labelledby="titulo-login">
+        <div class="marca">Sistema de Restaurante</div>
+        <h1 id="titulo-login">Acesse sua conta</h1>
+        <form id="form-login" class="formulario">
+          <label for="login-usuario">Usuário
+            <input id="login-usuario" name="usuario" autocomplete="username" maxlength="60" required>
+          </label>
+          <label for="login-senha">Senha
+            <input id="login-senha" name="senha" type="password" autocomplete="current-password" required>
+          </label>
+          <button type="submit">Entrar</button>
+          <p id="aviso-login" class="aviso" role="status" hidden></p>
+        </form>
+      </section>
+    </main>
+
+    <div id="app" hidden>
+      <header class="topo">
+        <div class="topo-conteudo">
+          <div class="marca">Sistema de Restaurante</div>
+          <div class="sessao">
+            <span id="perfil"></span>
+            <button id="sair" type="button" class="secundario">Sair</button>
+          </div>
+        </div>
+        <nav class="navegacao" aria-label="Operações">
+          <button type="button" data-painel="cardapio">Cardápio</button>
+          <button type="button" data-painel="clientes">Clientes</button>
+          <button type="button" data-painel="pedidos">Pedidos</button>
+          <button type="button" data-painel="relatorios">Relatórios</button>
+          <button type="button" data-painel="auditoria">Auditoria</button>
+        </nav>
+      </header>
+
+      <main class="espaco">
+        <p id="aviso" class="aviso" role="status" hidden></p>
+
+        <section id="cardapio" class="painel" hidden>
+          <h1>Cardápio</h1>
+          <div class="colunas">
+            <section class="cartao" aria-labelledby="titulo-produto">
+              <h2 id="titulo-produto">Novo produto</h2>
+              <form id="form-produto" class="formulario">
+                <label for="produto-nome">Nome
+                  <input id="produto-nome" name="nome" maxlength="120" required>
+                </label>
+                <label for="produto-categoria">Categoria
+                  <input id="produto-categoria" name="categoria" maxlength="80" placeholder="Ex. Bebidas" required>
+                </label>
+                <label for="produto-preco">Preço (R$)
+                  <input id="produto-preco" name="preco" inputmode="decimal" placeholder="0,00" maxlength="11"
+                         pattern="[0-9]{1,8}([.,][0-9]{1,2})?" required>
+                </label>
+                <label for="produto-descricao">Descrição
+                  <textarea id="produto-descricao" name="descricao" rows="3" maxlength="500" required></textarea>
+                </label>
+                <div class="acoes">
+                  <button type="submit" id="salvar-produto">Cadastrar produto</button>
+                  <button type="button" id="cancelar-edicao" class="secundario" hidden>Cancelar edição</button>
+                </div>
+              </form>
+            </section>
+            <section class="cartao" aria-labelledby="titulo-cardapio">
+              <h2 id="titulo-cardapio">Produtos ativos</h2>
+              <ul class="lista" id="lista-produtos"></ul>
+            </section>
+          </div>
+        </section>
+
+        <section id="clientes" class="painel" hidden>
+          <h1>Clientes</h1>
+          <div class="colunas">
+            <section class="cartao" aria-labelledby="titulo-cliente">
+              <h2 id="titulo-cliente">Novo cliente</h2>
+              <form id="form-cliente" class="formulario">
+                <label for="cliente-nome">Nome
+                  <input id="cliente-nome" name="nome" maxlength="120" required>
+                </label>
+                <label for="cliente-telefone">Telefone
+                  <input id="cliente-telefone" name="telefone" type="tel" maxlength="30" required>
+                </label>
+                <label for="cliente-endereco">Endereço
+                  <input id="cliente-endereco" name="endereco" maxlength="250" required>
+                </label>
+                <div class="acoes">
+                  <button type="submit" id="salvar-cliente">Cadastrar cliente</button>
+                  <button type="button" id="cancelar-cliente" class="secundario" hidden>Cancelar edição</button>
+                </div>
+              </form>
+            </section>
+            <section class="cartao" aria-labelledby="titulo-clientes">
+              <h2 id="titulo-clientes">Clientes cadastrados</h2>
+              <ul class="lista" id="lista-clientes"></ul>
+            </section>
+          </div>
+        </section>
+
+        <section id="pedidos" class="painel" hidden>
+          <h1>Pedidos</h1>
+          <div class="colunas">
+            <section class="cartao" aria-labelledby="titulo-pedido">
+              <h2 id="titulo-pedido">Novo pedido</h2>
+              <label for="pedido-cliente">Cliente do pedido
+                <select id="pedido-cliente" name="clienteId" form="form-pedido" required></select>
+              </label>
+
+              <form id="form-item" class="formulario itens-form">
+                <div class="campos-item">
+                  <label for="pedido-produto">Produto do cardápio
+                    <select id="pedido-produto" name="produtoId" required></select>
+                  </label>
+                  <label for="pedido-quantidade">Quantidade
+                    <input id="pedido-quantidade" name="quantidade" type="number"
+                           min="1" max="2147483647" value="1" required>
+                  </label>
+                </div>
+                <button type="submit" class="secundario">Adicionar item</button>
+              </form>
+
+              <form id="form-pedido" class="formulario pedido-form">
+                <h3>Itens do pedido</h3>
+                <ul class="lista lista-itens" id="lista-itens"></ul>
+                <button type="submit">Registrar pedido</button>
+              </form>
+            </section>
+            <section class="cartao" aria-labelledby="titulo-pedidos">
+              <h2 id="titulo-pedidos">Pedidos registrados</h2>
+              <ul class="lista" id="lista-pedidos"></ul>
+            </section>
+          </div>
+        </section>
+        <section id="relatorios" class="painel" hidden>
+          <h1>Relatórios personalizados</h1>
+          <form id="form-relatorio" class="cartao formulario">
+            <label for="relatorio-fonte">O que deseja consultar?
+              <select id="relatorio-fonte" required></select>
+            </label>
+            <p id="relatorio-descricao" class="detalhe"></p>
+            <fieldset>
+              <legend>Colunas do relatório</legend>
+              <div id="relatorio-campos" class="opcoes-colunas"></div>
+            </fieldset>
+            <div class="filtros-relatorio">
+              <label>Data inicial<input id="relatorio-inicio" type="date"></label>
+              <label>Data final<input id="relatorio-fim" type="date"></label>
+              <label id="filtro-status">Situação
+                <select id="relatorio-status"><option value="">Todas</option><option value="ABERTO">Aberto</option><option value="PAGO">Pago</option></select>
+              </label>
+              <label id="filtro-forma">Forma de pagamento
+                <select id="relatorio-forma"><option value="">Todas</option><option value="PIX">Pix</option><option value="DINHEIRO">Dinheiro</option><option value="CARTAO_CREDITO">Cartão de crédito</option><option value="CARTAO_DEBITO">Cartão de débito</option></select>
+              </label>
+              <label id="filtro-busca">Buscar por nome ou categoria<input id="relatorio-busca" maxlength="120" type="search" placeholder="Digite parte do nome"></label>
+              <label>Ordenar por<select id="relatorio-ordenar"></select></label>
+              <label>Ordem<select id="relatorio-direcao"><option value="ASC">Crescente</option><option value="DESC">Decrescente</option></select></label>
+              <label>Máximo de linhas<select id="relatorio-limite"><option value="200">200</option><option value="1000">1.000</option><option value="5000">5.000</option></select></label>
+            </div>
+            <div class="acoes">
+              <button type="submit">Gerar relatório</button>
+              <button type="button" id="exportar-csv" class="secundario" disabled>Exportar CSV</button>
+            </div>
+          </form>
+          <section class="cartao resultado-relatorio" aria-labelledby="titulo-resultado">
+            <h2 id="titulo-resultado">Resultado</h2>
+            <p id="relatorio-resumo" class="detalhe" role="status">Escolha as colunas e gere seu relatório.</p>
+            <div class="tabela-container" tabindex="0" role="region" aria-label="Resultado do relatório">
+              <table id="relatorio-tabela" hidden><thead></thead><tbody></tbody></table>
+            </div>
+          </section>
+        </section>
+
+        <section id="auditoria" class="painel" hidden>
+          <h1>Histórico de alterações</h1>
+          <section class="cartao">
+            <div class="linha"><h2>Últimos 100 registros</h2><button type="button" id="atualizar-auditoria" class="secundario">Atualizar</button></div>
+            <p class="detalhe">Acompanhe os cadastros, as edições e as desativações de produtos e clientes.</p>
+            <ul id="lista-auditoria" class="lista"></ul>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <dialog id="pagamento" aria-labelledby="titulo-pagamento">
+      <h2 id="titulo-pagamento">Registrar pagamento</h2>
+      <p class="pagamento-total" id="pagamento-total"></p>
+      <form id="form-pagamento" class="formulario">
+        <label for="pagamento-forma">Forma de pagamento
+          <select id="pagamento-forma" name="formaPagamento" required>
+            <option value="">Selecione a forma</option>
+            <option value="DINHEIRO">Dinheiro</option>
+            <option value="PIX">Pix</option>
+            <option value="CARTAO_CREDITO">Cartão de crédito</option>
+            <option value="CARTAO_DEBITO">Cartão de débito</option>
+          </select>
+        </label>
+        <p id="aviso-pagamento" class="aviso" role="status" hidden></p>
+        <div class="acoes">
+          <button type="submit">Confirmar pagamento</button>
+          <button type="button" id="cancelar-pagamento" class="secundario">Cancelar</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>
